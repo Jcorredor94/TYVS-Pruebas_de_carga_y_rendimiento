@@ -1,0 +1,42 @@
+name: pruebas-rendimiento-jmeter
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  jmeter-perf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias (SUT + analisis)
+        run: |
+          pip install -r target-service/requirements.txt
+          pip install matplotlib numpy
+
+      - name: Instalar Apache JMeter 5.6.3
+        run: |
+          curl -fsSL https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz -o jmeter.tgz
+          tar -xzf jmeter.tgz
+          echo "$PWD/apache-jmeter-5.6.3/bin" >> "$GITHUB_PATH"
+
+      - name: Ejecutar pruebas de carga (perfil demo)
+        run: |
+          chmod +x scripts/run_all.sh
+          ./scripts/run_all.sh
+
+      - name: Publicar resultados y evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jmeter-perf-resultados
+          path: |
+            results/**
+            evidencias/**

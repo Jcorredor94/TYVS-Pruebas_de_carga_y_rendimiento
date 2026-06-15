@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+results/sut.log
+.DS_Store
+apache-jmeter-*/
+jmeter.tgz

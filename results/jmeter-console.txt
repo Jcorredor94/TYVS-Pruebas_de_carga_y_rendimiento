@@ -1,0 +1,14 @@
+$ jmeter -n -t TYVS_PruebasCarga.jmx -l results/jmeter-results.jtl \
+    -Jbaseline.threads=8 ... -Jspike.threads=160 ...   (ejecucion no-GUI, ambiente controlado)
+
+Creating summariser <summary>
+Created the tree successfully using TYVS_PruebasCarga.jmx
+Starting the test @ Mon Jun 15 04:47:51 UTC 2026 (1781498871353)
+Waiting for possible shutdown message on port 4445
+summary +   1347 in     9s =  157.6/s Avg:    43 Min:     7 Max:    98 Err:     0 (0.00%) Active: 8 Started: 8 Finished: 0
+summary +   5249 in    30s =  175.0/s Avg:   316 Min:     7 Max:   815 Err:     0 (0.00%) Active: 77 Started: 168 Finished: 91
+summary =   6596 in    39s =  171.1/s Avg:   261 Min:     7 Max:   815 Err:     0 (0.00%)
+summary +   4508 in  25.4s =  177.3/s Avg:   389 Min:     7 Max:   946 Err:     0 (0.00%) Active: 0 Started: 344 Finished: 344
+summary =  11104 in    64s =  173.6/s Avg:   313 Min:     7 Max:   946 Err:     0 (0.00%)
+Tidying up ...    @ Mon Jun 15 04:48:55 UTC 2026 (1781498935423)
+... end of run
